@@ -1,0 +1,17 @@
+package com.dally.ofm_burundi_rwanda.repository;
+
+
+import com.dally.ofm_burundi_rwanda.entity.User;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.Optional;
+import java.util.UUID;
+
+public interface UserRepository extends JpaRepository<User, UUID> {
+    Optional<User> findUserByUsername(String username);
+
+    boolean existsByUsername(String name);
+    long count();
+
+    Optional<User> findByEmail(String s);
+}
